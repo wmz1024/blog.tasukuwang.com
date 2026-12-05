@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="zh-CN" dir="auto" data-theme="auto" data-locale="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="generator" content="Astro + Hono"><meta name="hachilog-api-origin" content="https://api.tasukuwang.com"><meta name="hachilog-base-path" content="/"><meta name="hachilog-search-index" content="/search-index/zh-cn.json"><meta name="hachilog-available-locales" content="zh-Hans,zh-Hant"><meta name="hachilog-switch-locales" content="zh-Hans,zh-Hant,en"><script>
+      (() => {
+        // Static builds use directory URLs. If the visitor chose a language on
+        // this device, move to that language before first paint. Worker builds
+        // keep their existing cookie/header negotiation and are not redirected.
+        const apiOrigin = document.querySelector('meta[name="hachilog-api-origin"]')?.content?.trim();
+        if (!apiOrigin) return;
+        let stored = '';
+        try {
+          stored = localStorage.getItem('hachilog_locale') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        if (!stored) {
+          const match = document.cookie.match(/(?:^|; )hachilog_locale=([^;]*)/);
+          if (match) {
+            try { stored = decodeURIComponent(match[1]); } catch { stored = ''; }
+          }
+        }
+        if (!stored) return;
+        const normalize = (value) => {
+          const normalized = String(value || '').trim().toLowerCase();
+          if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+          if (/(tw|hk|mo|hant)/.test(normalized)) return 'zh-Hant';
+          return 'zh-Hans';
+        };
+        const target = normalize(stored);
+        const current = document.documentElement.dataset.locale || 'zh-Hans';
+        if (target === current) return;
+        const baseMeta = document.querySelector('meta[name="hachilog-base-path"]')?.content || '/';
+        const base = baseMeta === '/' ? '' : baseMeta.replace(/\/$/, '');
+        let pathname = window.location.pathname;
+        if (base && pathname.startsWith(base)) pathname = pathname.slice(base.length) || '/';
+        if (!pathname.startsWith('/')) pathname = '/' + pathname;
+        const home = pathname === '/' || pathname === '/zh-tw/' || pathname === '/en/';
+        const switchMeta = document.querySelector('meta[name="hachilog-switch-locales"]')?.content || '';
+        const switchLocales = switchMeta.split(',').map((item) => item.trim()).filter(Boolean);
+        const switchHome = home || document.querySelector('meta[name="hachilog-locale-switch-home"]')?.content === '1';
+        if (!switchHome && switchLocales.length > 0 && !switchLocales.includes(target)) return;
+        const prefix = target === 'zh-Hans' ? '' : target === 'zh-Hant' ? '/zh-tw' : '/en';
+        let next;
+        if (switchHome) {
+          next = target === 'zh-Hans' ? '/' : prefix + '/';
+        } else {
+          const match = pathname.match(/^\/(zh-cn|zh-tw|en)(\/.*)?$/);
+          const rest = match ? (match[2] || '/') : pathname;
+          next = prefix ? prefix + rest : rest;
+          if (!next.startsWith('/')) next = '/' + next;
+        }
+        if (base) next = base + next;
+        const suffix = window.location.search + window.location.hash;
+        if (next + suffix === window.location.pathname + suffix) return;
+        window.location.replace(next + suffix);
+      })();
+    </script><script>
+      if (navigator.vendor === 'Apple Computer, Inc.') {
+        document.documentElement.classList.add('is-webkit');
+      }
+    </script><script>
+      (() => {
+        const root = document.documentElement;
+        let stored = '';
+        try {
+          stored = localStorage.getItem('hachilog_motion') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        const mode = stored === 'full' || stored === 'reduced' ? stored : 'auto';
+        const nav = navigator;
+        const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
+        const lowPower = (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 4)
+          || (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 4)
+          || Boolean(connection && (connection.saveData || /(^|-)2g$/i.test(connection.effectiveType || '')));
+        const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduced = mode === 'reduced' || (mode === 'auto' && (lowPower || systemReduced));
+        let storedFont = '';
+        try {
+          storedFont = localStorage.getItem('hachilog_font') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        root.dataset.font = storedFont === 'misans' ? 'misans' : 'source-serif';
+        root.dataset.motion = mode;
+        root.dataset.lowPower = lowPower ? '1' : '0';
+        root.dataset.motionReduced = reduced ? '1' : '0';
+        root.classList.toggle('reduce-motion', reduced);
+      })();
+    </script><meta name="robots" content="index, follow"><title>PIZZA-CTF 赛后分析&amp;复盘 · Tasuku&#39;s Blog</title><meta name="description" content="PIZZA-CTF 赛后分析报告，涵盖了多个关卡和附加题。每个关卡都有其独特的出题原理和解题思路，涉及信号处理、隐写术、编码与密码学等领域。难度梯度从易到难，需要参赛者综合运用多种技能。最后，附加题中还包括了LSB隐写和星点图解码等挑战。"><meta name="author" content="Tasuku Wang"><meta name="keywords" content="Blog,Tasuku Wang,Life,Technology"><link rel="canonical" href="https://blog.tasukuwang.com/zh-cn/posts/pizza-ctf-yummy/"><link rel="alternate" hreflang="zh-CN" href="https://blog.tasukuwang.com/zh-cn/posts/pizza-ctf-yummy/"><link rel="alternate" hreflang="zh-TW" href="https://blog.tasukuwang.com/zh-tw/posts/pizza-ctf-yummy/"><link rel="alternate" hreflang="x-default" href="https://blog.tasukuwang.com/zh-cn/posts/pizza-ctf-yummy/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Tasuku's Blog RSS"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="alternate" type="application/json" href="/api/search-index?locale=zh-Hans" title="Search index"><link rel="preload" href="/fonts/source-serif-0.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/source-serif.css"><link rel="stylesheet" href="/fonts/misans.css"><link rel="preload" href="/fonts/dancing-script-700.woff2" as="font" type="font/woff2" crossorigin><meta property="og:url" content="https://blog.tasukuwang.com/zh-cn/posts/pizza-ctf-yummy/"><meta property="og:site_name" content="Tasuku's Blog"><meta property="og:title" content="PIZZA-CTF 赛后分析&amp;复盘 · Tasuku's Blog"><meta property="og:description" content="PIZZA-CTF 赛后分析报告，涵盖了多个关卡和附加题。每个关卡都有其独特的出题原理和解题思路，涉及信号处理、隐写术、编码与密码学等领域。难度梯度从易到难，需要参赛者综合运用多种技能。最后，附加题中还包括了LSB隐写和星点图解码等挑战。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:type" content="article"><meta property="og:image" content="https://media.tasukuwang.com/uploads/2026/11/20c67f4d-71b7-4a40-b3f0-9aed37e8e024-c2edc593-1473-4fc3-afaa-98f4ccf9bd8d.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1576"><meta property="og:image:alt" content="sealwhichilike.jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PIZZA-CTF 赛后分析&amp;复盘 · Tasuku's Blog"><meta name="twitter:description" content="PIZZA-CTF 赛后分析报告，涵盖了多个关卡和附加题。每个关卡都有其独特的出题原理和解题思路，涉及信号处理、隐写术、编码与密码学等领域。难度梯度从易到难，需要参赛者综合运用多种技能。最后，附加题中还包括了LSB隐写和星点图解码等挑战。"><meta name="twitter:image" content="https://media.tasukuwang.com/uploads/2026/11/20c67f4d-71b7-4a40-b3f0-9aed37e8e024-c2edc593-1473-4fc3-afaa-98f4ccf9bd8d.jpg"><meta name="twitter:image:alt" content="sealwhichilike.jpeg"><meta property="article:published_time" content="2026-02-28T12:00:00.000Z"><meta property="article:modified_time" content="2026-11-26T14:16:52.026Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PIZZA-CTF 赛后分析&复盘","description":"PIZZA-CTF 赛后分析报告，涵盖了多个关卡和附加题。每个关卡都有其独特的出题原理和解题思路，涉及信号处理、隐写术、编码与密码学等领域。难度梯度从易到难，需要参赛者综合运用多种技能。最后，附加题中还包括了LSB隐写和星点图解码等挑战。","datePublished":"2026-02-28T12:00:00.000Z","dateModified":"2026-11-26T14:16:52.026Z","author":{"@type":"Person","name":"Tasuku Wang"},"image":"https://media.tasukuwang.com/uploads/2026/11/20c67f4d-71b7-4a40-b3f0-9aed37e8e024-c2edc593-1473-4fc3-afaa-98f4ccf9bd8d.jpg","mainEntityOfPage":"/zh-cn/posts/pizza-ctf-yummy/","keywords":"Log, CTF","inLanguage":"zh-CN"}</script><link rel="stylesheet" href="/_astro/PageTitle.CiNu_4W0.css"></head><body id="top"><div class="pjax-progress" aria-hidden="true"><span></span></div><header class="header"><nav class="nav" aria-label="主导航"><div class="nav-bar"><div class="logo"><a href="/" title="Tasuku's Blog" aria-label="Tasuku's Blog"><span class="site-wordmark brand" aria-hidden="true"><span class="brand__char" style="--i:0">T</span><span class="brand__char" style="--i:1">a</span><span class="brand__char" style="--i:2">s</span><span class="brand__char" style="--i:3">u</span><span class="brand__char" style="--i:4">k</span><span class="brand__char" style="--i:5">u</span><span class="brand__char" style="--i:6">&#39;</span><span class="brand__char" style="--i:7">s</span><span class="brand__char brand__char--space" style="--i:8"></span><span class="brand__char" style="--i:9">B</span><span class="brand__char" style="--i:10">l</span><span class="brand__char" style="--i:11">o</span><span class="brand__char" style="--i:12">g</span><svg class="brand__flourish" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 7.5 C 34 3.2, 62 9.8, 96 6.4 S 158 1.6, 194 6.2 S 258 9.4, 298 4.6"></path></svg></span><span class="sr-only">Tasuku&#39;s Blog</span></a></div><button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="打开主菜单" data-menu-label-open="打开主菜单" data-menu-label-close="关闭主菜单"><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span></button></div><ul id="menu"><li><a href="/zh-cn/posts/" data-nav="posts" aria-current="page">文章</a></li><li><a href="/zh-cn/tags/" data-nav="tags">标签</a></li><li><a href="/zh-cn/friends/" data-nav="friends">朋友们</a></li><li><a href="/zh-cn/search/" data-nav="search">搜索</a></li></ul></nav></header><main class="main" id="main" data-pjax-container tabindex="-1"><article class="post-single"><header class="post-header"><h1 class="page-title post-title" aria-label="PIZZA-CTF 赛后分析&amp;复盘"><span class="title-char" style="--char-index:0" aria-hidden="true">P</span><span class="title-char" style="--char-index:1" aria-hidden="true">I</span><span class="title-char" style="--char-index:2" aria-hidden="true">Z</span><span class="title-char" style="--char-index:3" aria-hidden="true">Z</span><span class="title-char" style="--char-index:4" aria-hidden="true">A</span><span class="title-char" style="--char-index:5" aria-hidden="true">-</span><span class="title-char" style="--char-index:6" aria-hidden="true">C</span><span class="title-char" style="--char-index:7" aria-hidden="true">T</span><span class="title-char" style="--char-index:8" aria-hidden="true">F</span><span class="title-char" style="--char-index:9" aria-hidden="true"> </span><span class="title-char" style="--char-index:10" aria-hidden="true">赛</span><span class="title-char" style="--char-index:11" aria-hidden="true">后</span><span class="title-char" style="--char-index:12" aria-hidden="true">分</span><span class="title-char" style="--char-index:13" aria-hidden="true">析</span><span class="title-char" style="--char-index:14" aria-hidden="true">&amp;</span><span class="title-char" style="--char-index:15" aria-hidden="true">复</span><span class="title-char" style="--char-index:16" aria-hidden="true">盘</span></h1><p class="post-meta"><time datetime="2026-02-28T12:00:00.000Z">2026年2月28日</time></p></header><figure class="entry-cover"><span class="img-frame img-frame--fill" style="--lqip:url('data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBQCdASoYABgAPt1apk6opKMiMBgMARAbiWUAxNg0Zo+ZvxPBJE1tY8yAIPGIY8CTwAAA/tMDia/5EOShE4OlXTM6TdcJ5FgiQzDu6jQkWWcYgjLGJ/JxfjKws/cJD6HWU6r+2nNBLUDJ4fH6HmRd983xzolkSkBzihlxrl2NewTluIAAAA==')"><img loading="eager" fetchpriority="high" decoding="async" src="https://media.tasukuwang.com/uploads/2026/11/20c67f4d-71b7-4a40-b3f0-9aed37e8e024-c2edc593-1473-4fc3-afaa-98f4ccf9bd8d.jpg" alt="sealwhichilike.jpeg" width="1600" height="1576"></span></figure><details class="post-toc" data-post-toc open><summary class="post-toc__summary"><span>本文目录</span><span class="post-toc__count" aria-hidden="true">5</span></summary><nav class="post-toc__nav" aria-label="本文目录"><ol class="post-toc__list" data-toc-list><li class="post-toc__item post-toc__item--h2"><a class="post-toc__link" href="#运用到的关卡-在对应level运用到的" data-toc-link="运用到的关卡-在对应level运用到的">运用到的关卡（在对应level运用到的）</a></li><li class="post-toc__item post-toc__item--h3"><a class="post-toc__link" href="#一-正式关卡-levels" data-toc-link="一-正式关卡-levels">**一、正式关卡（levels/）**</a></li><li class="post-toc__item post-toc__item--h3"><a class="post-toc__link" href="#二-附加题-new" data-toc-link="二-附加题-new">**二、附加题（new/）**</a></li><li class="post-toc__item post-toc__item--h3"><a class="post-toc__link" href="#三-知识体系总结" data-toc-link="三-知识体系总结">**三、知识体系总结**</a></li><li class="post-toc__item post-toc__item--h2"><a class="post-toc__link" href="#最后恭喜解开谜题的参赛者" data-toc-link="最后恭喜解开谜题的参赛者">最后恭喜解开谜题的参赛者</a></li></ol></nav></details><div class="post-content"><h1 id="pizza-ctf-赛后分析-复盘"><a class="header-anchor" href="#pizza-ctf-赛后分析-复盘" rel="noopener noreferrer">PIZZA-CTF 赛后分析&amp;复盘</a></h1>
+<p>原帖子链接：<a href="https://www.nodeseek.com/post-625709-1" target="_blank" rel="noopener noreferrer">https://www.nodeseek.com/post-625709-1</a></p>
+<h2 id="运用到的关卡-在对应level运用到的"><a class="header-anchor" href="#运用到的关卡-在对应level运用到的" rel="noopener noreferrer">运用到的关卡（在对应level运用到的）</a></h2>
+<p>不排序</p>
+<h3 id="一-正式关卡-levels"><a class="header-anchor" href="#一-正式关卡-levels" rel="noopener noreferrer"><strong>一、正式关卡（levels/）</strong></a></h3>
+<h4 id="level-1-sstv-慢扫描电视"><a class="header-anchor" href="#level-1-sstv-慢扫描电视" rel="noopener noreferrer"><strong>Level 1：SSTV 慢扫描电视 ★☆☆☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level1_sstv.wav</code></p>
+<p><strong>出题原理：</strong>
+SSTV（Slow Scan Television）是业余无线电爱好者用来通过音频信道传输静态图像的技术。本关使用 Robot36 格式——一种将彩色图像编码为音频信号的协议。图像的每一行被转换为一系列频率在 1500–2300Hz 之间变化的音调，其中频率的高低对应像素的亮度。</p>
+<p><strong>生成过程：</strong></p>
+<ol>
+<li>创建一张 320×256 的图片，上面写有密钥文字</li>
+<li>将图片转为 YCrCb 色彩空间</li>
+<li>按 Robot36 规范逐行扫描：先发送 VIS 码标识格式，然后每行由同步脉冲（1200Hz）+ 亮度扫描（88ms）+ 色度扫描（44ms）组成</li>
+<li>使用连续相位正弦波生成，避免频率切换时的爆音</li>
+</ol>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>直接用手机 APP "Robot36" 对着扬声器播放即可解码出图片</li>
+<li>也可使用 PC 端的 RX-SSTV 或 MMSSTV</li>
+<li>图片上直接显示密钥</li>
+</ul>
+<hr />
+<h4 id="level-2-摩尔斯电码"><a class="header-anchor" href="#level-2-摩尔斯电码" rel="noopener noreferrer"><strong>Level 2：摩尔斯电码 ★★☆☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level2_morse.wav</code></p>
+<p>**出题原理：**最经典的电子通信编码。每个字母/数字对应一组"点"（短音）和"划"（长音）的组合，不同符号之间有固定的时间间隔规则：</p>
+<ul>
+<li>点（dit）：1 单位时长</li>
+<li>划（dah）：3 单位时长</li>
+<li>符号内间隔：1 单位</li>
+<li>字符间间隔：3 单位</li>
+<li>单词间间隔：7 单位</li>
+</ul>
+<p><strong>生成过程：</strong>
+以 12 WPM（每分钟 12 个单词）的速度，将密钥每个字符查表转为点划序列，再用 800Hz 正弦波生成音调，加上平滑包络避免爆音。</p>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>耳听：短音为点（·），长音为划（—），对照摩尔斯码表逐字解码</li>
+<li>使用在线摩尔斯解码器直接上传音频</li>
+<li>Audacity 打开也能从波形直观看出点划模式</li>
+</ul>
+<hr />
+<h4 id="level-3-音频频谱隐写"><a class="header-anchor" href="#level-3-音频频谱隐写" rel="noopener noreferrer"><strong>Level 3：音频频谱隐写 ★★★☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level3_spectrogram.wav</code></p>
+<p><strong>出题原理：</strong>
+将一张黑白文字图片"画"进音频的频谱图中。图片的每一列对应一个时间片段，每一行对应一个频率。像素越亮，该频率的振幅就越大。直接听只能听到噪音，但用频谱分析工具查看就能看到隐藏的文字。</p>
+<p><strong>生成过程：</strong></p>
+<ol>
+<li>创建一张 600×128 的黑白图片，白色文字写着密钥</li>
+<li>遍历图片每个像素，对于亮像素，在对应的时间位置叠加对应频率（800–8000Hz）的正弦波</li>
+<li>像素亮度控制振幅大小</li>
+<li>最终归一化并保存为 WAV</li>
+</ol>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>用 Audacity 打开 → 点击音轨名称 → 选择"频谱图"视图 → 密钥直接显示在频谱中</li>
+<li>也可使用 Spek 或 Sonic Visualiser</li>
+</ul>
+<hr />
+<h4 id="level-4-lsb-图片隐写"><a class="header-anchor" href="#level-4-lsb-图片隐写" rel="noopener noreferrer"><strong>Level 4：LSB 图片隐写 ★★★☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level4_image.png</code></p>
+<p><strong>出题原理：</strong>
+LSB（Least Significant Bit，最低有效位）隐写是最经典的图片隐写术。由于人眼无法分辨像素值相差 1 的颜色（例如 RGB(100,200,50) 与 RGB(101,200,51)），可以利用每个颜色通道的最低位来存储秘密信息。</p>
+<p><strong>生成过程：</strong></p>
+<ol>
+<li>创建一张 640×480 的渐变装饰图作为封面</li>
+<li>将密钥转为二进制串，末尾加 NULL 终止符（8 个 0）</li>
+<li>依次修改每个像素的 R、G、B 通道最低位为消息比特</li>
+<li><strong>必须保存为 PNG</strong>（无损格式），JPEG 压缩会破坏最低位</li>
+</ol>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>使用 <code>zsteg</code> 工具一键提取：<code>zsteg level4_image.png</code></li>
+<li>或用 stegsolve 逐通道查看</li>
+<li>或写几行 Python：提取所有像素 RGB 最低位，每 8 位组合成一个 ASCII 字符</li>
+</ul>
+<hr />
+<h4 id="level-5-dtmf-电话拨号音"><a class="header-anchor" href="#level-5-dtmf-电话拨号音" rel="noopener noreferrer"><strong>Level 5：DTMF 电话拨号音 ★★★☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level5_dtmf.wav</code></p>
+<p><strong>出题原理：</strong>
+DTMF（Dual-Tone Multi-Frequency，双音多频）是电话拨号使用的信号编码。每按一个按键，电话会同时发出两个特定频率的音调——一个来自低频组（697/770/852/941 Hz），一个来自高频组（1209/1336/1477/1633 Hz）。两个频率的组合唯一确定一个按键。</p>
+<p><strong>生成过程：</strong>
+将密钥的每个数字查 DTMF 频率表，生成 0.25 秒的双频叠加音，按键之间留 0.15 秒间隔，加包络平滑处理。</p>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>使用在线 DTMF decoder 上传音频</li>
+<li>或用 Audacity 频谱分析，手动识别每段音频的两个峰值频率，查表得到对应数字</li>
+<li>验证脚本使用 Goertzel 算法（比完整 FFT 更高效地检测特定频率）</li>
+</ul>
+<hr />
+<h4 id="level-6-多重编码"><a class="header-anchor" href="#level-6-多重编码" rel="noopener noreferrer"><strong>Level 6：多重编码 ★★★★☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level6_cipher.png</code>、<code>level6_ciphertext.txt</code></p>
+<p><strong>出题原理：</strong>
+三层套娃编码，玩家需要像剥洋葱一样逐层解开：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="code-copy" type="button" data-code-copy aria-label="复制代码">复制</button></div><pre class="hljs"><code class="hljs-code">明文 → ROT13 → Base64 → Hex = 密文
+</code></pre></div><p>玩家看到的是一串十六进制字符串，需要反向操作：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="code-copy" type="button" data-code-copy aria-label="复制代码">复制</button></div><pre class="hljs"><code class="hljs-code">密文(Hex) → Hex解码 → Base64解码 → ROT13解码 = 明文
+</code></pre></div><p><strong>生成过程：</strong></p>
+<ol>
+<li>对密钥先做 ROT13（字母替换，A↔N、B↔O...）</li>
+<li>结果做 Base64 编码</li>
+<li>再将 Base64 字符串转为十六进制</li>
+<li>同时生成一张"终端风格"的密文图片和纯文本文件</li>
+</ol>
+<p><strong>解题思路：</strong></p>
+<ul>
+<li>观察密文全是十六进制字符 → 尝试 Hex 解码 → 得到看起来像 Base64 的字符串（有 <code>=</code> 填充）→ Base64 解码 → 结果仍然是乱码字母 → 尝试 ROT13 → 得到明文</li>
+<li>CyberChef 一站式解决：拖入 From Hex + From Base64 + ROT13 三个操作</li>
+</ul>
+<hr />
+<h4 id="level-7-二维码碎片-频谱隐写-终极关"><a class="header-anchor" href="#level-7-二维码碎片-频谱隐写-终极关" rel="noopener noreferrer"><strong>Level 7：二维码碎片 + 频谱隐写（终极关）★★★★★</strong></a></h4>
+<p><strong>分发文件：</strong> <code>level7_piece1~4.png</code>、<code>level7_mystery.wav</code>、<code>level7_puzzle_map.png</code></p>
+<p><strong>出题原理：</strong>
+综合前面所学的技能。一张完整的二维码被切成 5 块：4 块直接给玩家作为图片碎片，第 5 块（中心部分）被编码到音频的频谱中——需要用第 3 关学到的频谱分析技能提取。</p>
+<p><strong>生成过程：</strong></p>
+<ol>
+<li>用高容错（Error Correct H）生成 300×300 的二维码</li>
+<li>切成 5 块（四角 + 中心），四角碎片带少量重叠确保定位点完整</li>
+<li>将中心碎片作为灰度图编码进音频频谱（复用 Level 3 的逻辑）</li>
+<li>生成拼图指引图标注各碎片位置</li>
+</ol>
+<p><strong>解题思路：</strong></p>
+<ol>
+<li>用 Audacity 打开 <code>mystery.wav</code>，切换频谱视图，截图得到第 5 块碎片</li>
+<li>参考 <code>puzzle_map.png</code> 的布局，用图片编辑器将 5 块碎片拼成完整二维码</li>
+<li>扫描二维码得到最终密钥</li>
+<li>二维码使用了高容错级别，即使拼接不够精确也能容忍约 30% 的误差</li>
+</ol>
+<hr />
+<h3 id="二-附加题-new"><a class="header-anchor" href="#二-附加题-new" rel="noopener noreferrer"><strong>二、附加题（new/）</strong></a></h3>
+<h4 id="bonus-1-零宽字符隐写"><a class="header-anchor" href="#bonus-1-零宽字符隐写" rel="noopener noreferrer"><strong>Bonus 1：零宽字符隐写 ★★★★☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>bonus_message.txt</code>（可选：<code>bonus_message_clean.txt</code> 作对比）</p>
+<p><strong>出题原理：</strong>
+Unicode 中存在一类"零宽字符"——它们在屏幕上完全不可见，但确实存在于文本中。本题利用三种零宽字符构建一套二进制编码：</p>
+<table>
+<thead>
+<tr>
+<th><strong>字符</strong></th>
+<th><strong>Unicode</strong></th>
+<th><strong>含义</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零宽空格</td>
+<td>U+200B</td>
+<td>二进制 0</td>
+</tr>
+<tr>
+<td>零宽非连接符</td>
+<td>U+200C</td>
+<td>二进制 1</td>
+</tr>
+<tr>
+<td>零宽连接符</td>
+<td>U+200D</td>
+<td>字符分隔符</td>
+</tr>
+</tbody>
+</table>
+<p>每个 ASCII 字符被编码为 8 个零宽字符（8 位二进制），字符之间用 U+200D 分隔。这些不可见字符被均匀嵌入到一段正常的英文文本中。</p>
+<p><strong>关键线索：</strong>
+文件"看起来"只有一段普通的英文短文（约 200 字节），但实际文件大小超过 1000 字节——多出来的全是零宽字符（每个零宽字符占 3 字节 UTF-8）。</p>
+<p><strong>解题思路：</strong></p>
+<ol>
+<li>对比文件大小与可见文本长度，发现异常</li>
+<li>用十六进制编辑器打开，发现大量 <code>E2 80 8B</code> / <code>E2 80 8C</code> / <code>E2 80 8D</code> 字节序列</li>
+<li>识别为零宽 Unicode 字符</li>
+<li>提取所有零宽字符，按 U+200D 分割，将 U+200B 视为 0、U+200C 视为 1，每 8 位转一个 ASCII 字符</li>
+</ol>
+<hr />
+<h4 id="bonus-2-敲击密码"><a class="header-anchor" href="#bonus-2-敲击密码" rel="noopener noreferrer"><strong>Bonus 2：敲击密码 ★★★☆☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>bonus2_prison_log.txt</code></p>
+<p><strong>出题原理：</strong>
+Tap Code（敲击密码）是战俘和囚犯之间通过墙壁敲击进行秘密通信的经典方式。它基于 5×5 的 Polybius 方阵：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="code-copy" type="button" data-code-copy aria-label="复制代码">复制</button></div><pre class="hljs"><code class="hljs-code">      1    2    3    4    5
+  1   A    B   C/K   D    E
+  2   F    G    H    I    J
+  3   L    M    N    O    P
+  4   Q    R    S    T    U
+  5   V    W    X    Y    Z
+</code></pre></div><p>每个字母用两组敲击表示：第一组 = 行号，第二组 = 列号。例如 "H" 在第 2 行第 3 列，编码为"敲 2 下，停顿，敲 3 下"。注意字母 K 与 C 共用位置（5×5 只能放 25 个字母）。</p>
+<p><strong>伪装形式：</strong>
+谜题文件被包装成一份"监狱监控日志"，记录了 Cell B-7 和 B-8 之间的墙壁敲击模式，带有时间戳和环境噪音记录（管道声、脚步声等）增加真实感。</p>
+<p><strong>解题思路：</strong></p>
+<ol>
+<li>阅读日志，注意到结构化的敲击模式：<code>●●● ●●●●</code> 或 <code>(... ....)</code></li>
+<li>搜索 "Tap Code" 或 "Prison Knock Code"</li>
+<li>构建 5×5 方阵，将每组敲击的第一个数字作为行、第二个作为列</li>
+<li>注意结果中的 C 可能实际是 K（需结合语义判断）</li>
+</ol>
+<hr />
+<h4 id="bonus-3-dna-碱基编码"><a class="header-anchor" href="#bonus-3-dna-碱基编码" rel="noopener noreferrer"><strong>Bonus 3：DNA 碱基编码 ★★★★☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>bonus3_lab_report.txt</code>、<code>bonus3_sequence.fasta</code></p>
+<p><strong>出题原理：</strong>
+DNA 有四种碱基（A、T、C、G），恰好可以用 2 位二进制表示：</p>
+<table>
+<thead>
+<tr>
+<th><strong>碱基</strong></th>
+<th><strong>二进制</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (Adenine)</td>
+<td>00</td>
+</tr>
+<tr>
+<td>T (Thymine)</td>
+<td>01</td>
+</tr>
+<tr>
+<td>C (Cytosine)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>G (Guanine)</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>因此每 4 个碱基 = 8 位 = 1 个 ASCII 字符。例如字母 'H'（0x48 = 01001000）编码为 <code>TACA</code>。</p>
+<p><strong>伪装形式：</strong>
+谜题被包装成一份 XenoTech BioLabs 的"机密基因序列分析报告"，包含三段 FASTA 格式的 DNA 片段：Fragment Alpha 和 Gamma 是随机生成的干扰序列，Fragment Beta 是编码了密钥的目标序列，并被标注为"异常/非生物来源"。</p>
+<p><strong>关键线索：</strong></p>
+<ul>
+<li>报告明确指出 Fragment Beta "不匹配任何已知生物"</li>
+<li>分析备注提到"序列长度恰好能被 4 整除"和"4-base periodicity"</li>
+<li>Beta 的碱基分布偏离自然序列（自然 DNA 四种碱基大致均匀，而编码后 ASCII 可打印字符集中在 0x41-0x7A 区间，导致 T 偏多）</li>
+</ul>
+<p><strong>解题思路：</strong></p>
+<ol>
+<li>锁定 Fragment Beta 为目标</li>
+<li>意识到 4 种碱基 = 2 位二进制</li>
+<li>每 4 个碱基一组，转为 8 位二进制，再转 ASCII</li>
+</ol>
+<hr />
+<h4 id="bonus-4-盲文-unicode-编码"><a class="header-anchor" href="#bonus-4-盲文-unicode-编码" rel="noopener noreferrer"><strong>Bonus 4：盲文 Unicode 编码 ★★★★☆</strong></a></h4>
+<p><strong>分发文件：</strong> <code>bonus4_accessibility_report.txt</code>、<code>bonus4_braille_raw.txt</code></p>
+<p><strong>出题原理：</strong>
+Unicode 盲文模式块（U+2800 ~ U+28FF）恰好包含 256 个字符，与一个字节的取值范围完全对应。每个盲文字符的码点偏移量（相对于 U+2800）就是 8 个点位的位图。</p>
+<p>这意味着：<strong>任意一个字节都可以直接映射为一个盲文字符</strong>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="code-copy" type="button" data-code-copy aria-label="复制代码">复制</button></div><pre class="hljs"><code class="hljs-code">编码: 盲文字符 = chr(0x2800 + ASCII_value)
+解码: ASCII_value = ord(盲文字符) - 0x2800
+</code></pre></div><p>例如 'B'（0x42 = 66）→ chr(0x2842) = ⡂</p>
+<p><strong>伪装形式：</strong>
+谜题被包装成一份"无障碍合规测试报告"。文档中包含标准英文盲文的 Grade 1 测试（干扰项，解码后是正常英语）和一段"异常序列"（目标，解码后不是标准盲文）。</p>
+<p><strong>关键线索：</strong></p>
+<ul>
+<li>报告直接列出了异常序列每个字符的 Unicode 码点</li>
+<li>分析师备注："256 = 2^8 = one byte. Coincidence?"</li>
+<li>异常序列用标准盲文解码后是乱码，而正常测试段可以正确解码</li>
+</ul>
+<p><strong>解题思路：</strong></p>
+<ol>
+<li>尝试用标准盲文解码异常序列 → 失败（不是真正的盲文）</li>
+<li>查看码点：全部在 U+2800~U+28FF 范围</li>
+<li>意识到 256 个字符 = 一个字节</li>
+<li>每个码点减去 0x2800 即得 ASCII 值</li>
+</ol>
+<hr />
+<h3 id="三-知识体系总结"><a class="header-anchor" href="#三-知识体系总结" rel="noopener noreferrer"><strong>三、知识体系总结</strong></a></h3>
+<p>整个谜题集覆盖了 CTF（Capture The Flag）竞赛中 Misc 方向的核心知识领域：</p>
+<p><strong>信号处理类：</strong></p>
+<ul>
+<li>Level 1 (SSTV)：无线电图像传输协议</li>
+<li>Level 2 (Morse)：经典电报编码</li>
+<li>Level 5 (DTMF)：电话信令系统</li>
+</ul>
+<p><strong>隐写术（Steganography）：</strong></p>
+<ul>
+<li>Level 3 (Spectrogram)：音频频谱隐写</li>
+<li>Level 4 (LSB)：图片最低有效位隐写</li>
+<li>Bonus 1 (Zero-Width)：Unicode 零宽字符隐写</li>
+</ul>
+<p><strong>编码与密码学：</strong></p>
+<ul>
+<li>Level 6 (Multi-Cipher)：多层编码（Hex/Base64/ROT13）</li>
+<li>Bonus 2 (Tap Code)：Polybius 方阵替换密码</li>
+<li>Bonus 3 (DNA)：自定义二进制编码方案</li>
+<li>Bonus 4 (Braille)：Unicode 码点映射</li>
+</ul>
+<p><strong>综合应用：</strong></p>
+<ul>
+<li>Level 7 (QR Fragments)：融合频谱隐写 + 图像拼接 + 二维码扫描</li>
+</ul>
+<p><strong>难度梯度：</strong>
+关卡按从易到难排列。Level 1–2 是入门级，只需找到正确的工具；Level 3–5 需要理解编码原理；Level 6 需要逐层分析；Level 7 和附加题需要综合运用多种技能。</p>
+<p>后续还添加了sidequest线 那首乌托邦里面藏的是lsb隐写得到密文 图片的星点图是以红点X坐标排序 Y为ASCII码 解出后得到密钥 最后就是答案</p>
+<h2 id="最后恭喜解开谜题的参赛者"><a class="header-anchor" href="#最后恭喜解开谜题的参赛者" rel="noopener noreferrer">最后恭喜解开谜题的参赛者</a></h2>
+<p>我们明年有缘再见</p>
+<p><span class="img-frame" style="--lqip:url('data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBQCdASoYABgAPt1apk6opKMiMBgMARAbiWUAxNg0Zo+ZvxPBJE1tY8yAIPGIY8CTwAAA/tMDia/5EOShE4OlXTM6TdcJ5FgiQzDu6jQkWWcYgjLGJ/JxfjKws/cJD6HWU6r+2nNBLUDJ4fH6HmRd983xzolkSkBzihlxrl2NewTluIAAAA==')"><img src="https://media.tasukuwang.com/uploads/2026/11/20c67f4d-71b7-4a40-b3f0-9aed37e8e024-c2edc593-1473-4fc3-afaa-98f4ccf9bd8d.jpg" alt="" loading="lazy" decoding="async"  width="1600" height="1576"></span></p>
+<p>再玩一次？<a href="https://101121.notion.site/trythispuzzlepizza" target="_blank" rel="noopener noreferrer">https://101121.notion.site/trythispuzzlepizza</a></p>
+<p>我们将在本服务器停止后公开谜题制作脚本&amp;校验脚本</p>
+</div><nav class="post-tags" aria-label="标签"><a href="/zh-cn/tags/log/">#Log</a><a href="/zh-cn/tags/ctf/">#CTF</a></nav><div class="post-share" data-post-share data-locale="zh-Hans" data-share-title="PIZZA-CTF 赛后分析&amp;复盘" data-share-url="/zh-cn/posts/pizza-ctf-yummy/" data-share-excerpt="PIZZA-CTF 赛后分析报告，涵盖了多个关卡和附加题。每个关卡都有其独特的出题原理和解题思路，涉及信号处理、隐写术、编码与密码学等领域。难度梯度从易到难，需要参赛者综合运用多种技能。最后，附加题中还包括了LSB隐写和星点图解码等挑战。"><span class="post-share__label">分享这篇文章</span><div class="post-share__actions"><button class="post-share__button" type="button" data-share-copy>复制链接</button><button class="post-share__button" type="button" data-share-native hidden>系统分享</button><a class="post-share__button" href="https://twitter.com/intent/tweet?url=%2Fzh-cn%2Fposts%2Fpizza-ctf-yummy%2F&amp;text=PIZZA-CTF%20%E8%B5%9B%E5%90%8E%E5%88%86%E6%9E%90%26%E5%A4%8D%E7%9B%98" target="_blank" rel="noopener noreferrer">X</a><a class="post-share__button" href="https://service.weibo.com/share/share.php?url=%2Fzh-cn%2Fposts%2Fpizza-ctf-yummy%2F&amp;title=PIZZA-CTF%20%E8%B5%9B%E5%90%8E%E5%88%86%E6%9E%90%26%E5%A4%8D%E7%9B%98" target="_blank" rel="noopener noreferrer">微博</a><a class="post-share__button" href="https://t.me/share/url?url=%2Fzh-cn%2Fposts%2Fpizza-ctf-yummy%2F&amp;text=PIZZA-CTF%20%E8%B5%9B%E5%90%8E%E5%88%86%E6%9E%90%26%E5%A4%8D%E7%9B%98" target="_blank" rel="noopener noreferrer">Telegram</a></div><span class="post-share__status" data-share-status role="status" aria-live="polite"></span></div><aside class="post-copyright" aria-label="版权信息"><p>© Tasuku Wang · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p></aside><section class="comments" id="comments" data-comments data-post-slug="pizza-ctf-yummy" data-locale="zh-Hans" data-enabled="true"><h2 class="comments__title"><span>评论<sup data-comment-count hidden></sup></span></h2><div data-comments-body><p class="comments__empty" data-comments-loading>正在加载评论…</p><ol class="comment-list" data-comment-list hidden></ol><p class="comments__empty" data-comments-empty hidden>还没有评论。</p></div><form class="comment-form" data-comment-form novalidate><div class="comment-form__grid"><label>昵称<input name="author" type="text" required maxlength="40" autocomplete="nickname" placeholder="怎么称呼你？"></label><label>邮箱（选填）<input name="email" type="email" maxlength="200" autocomplete="email" placeholder="用于 Gravatar 头像，不会公开"></label></div><label class="sr-only" for="comment-content">评论内容</label><textarea id="comment-content" name="content" required maxlength="2000" minlength="2" placeholder="写点什么……" data-comment-content></textarea><input class="honeypot" type="text" name="url" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="parentId" value="" data-comment-parent><input type="hidden" name="postSlug" value="pizza-ctf-yummy"><cap-widget class="cap-widget" data-cap-api-endpoint="https://api.tasukuwang.com/api/cap/" data-cap-hidden-field-name="cap-token" data-cap-lang="zh-cn" aria-label="请先完成人机验证"></cap-widget><script type="module" src="/_astro/CapWidget.astro_astro_type_script_index_0_lang.Ce2UC5vR.js"></script><div class="comment-form__footer"><p class="comment-form__hint">邮箱不会公开； 评论会先经过审核。提交后会记住你的昵称和邮箱，详见<a href="/zh-cn/privacy/">隐私协议</a>.</p><button class="button button--solid" type="submit" data-comment-submit>发表评论</button></div><p class="comment-form__status" data-comment-status role="status" aria-live="polite"></p></form><dialog class="comment-delete-dialog" data-comment-delete-dialog aria-labelledby="comment-delete-title"><form class="comment-delete-dialog__form" data-comment-delete-form novalidate><h2 class="comment-delete-dialog__title" id="comment-delete-title">删除这条评论？</h2><p class="comment-delete-dialog__lead">删除后无法恢复。请先完成人机验证。</p><p class="comment-delete-dialog__preview" data-comment-delete-preview></p><cap-widget class="cap-widget" data-cap-api-endpoint="https://api.tasukuwang.com/api/cap/" data-cap-hidden-field-name="cap-token" data-cap-lang="zh-cn" aria-label="请先完成人机验证"></cap-widget><p class="comment-delete-dialog__status" data-comment-delete-status role="status" aria-live="polite"></p><div class="comment-delete-dialog__actions"><button class="button" type="button" data-comment-delete-cancel>取消</button><button class="button button--solid" type="submit" data-comment-delete-submit>确认删除</button></div></form></dialog></section></article></main><footer class="footer"><div class="footer-note"><p><a href="https://icp.gov.moe/?keyword=20268888" target="_blank" rel="noopener noreferrer">萌备 20268888</a></p>
+</div><div class="footer-row"><p>© 2026 Tasuku Wang</p><div class="footer-locales" role="group" aria-label="切换语言"><a class="footer-locale" href="/zh-cn/posts/pizza-ctf-yummy/" data-locale-switch="zh-Hans" data-no-pjax data-no-localize aria-current="true" title="简体中文" lang="zh-CN"><img class="footer-locale__flag" src="/flags/zh-cn.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">简体中文</span></a><a class="footer-locale" href="/zh-tw/posts/pizza-ctf-yummy/" data-locale-switch="zh-Hant" data-no-pjax data-no-localize title="繁體中文" lang="zh-TW"><img class="footer-locale__flag" src="/flags/zh-hk.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">繁體中文</span></a><a class="footer-locale" href="/en/posts/pizza-ctf-yummy/" data-locale-switch="en" data-no-pjax data-no-localize title="English" lang="en"><img class="footer-locale__flag" src="/flags/en.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">English</span></a></div><nav class="footer-nav" aria-label="关于"><span class="footer-nav__item"><a href="/rss.xml" data-no-localize>RSS</a></span><span class="footer-nav__item"><a href="/zh-cn/privacy/">隐私协议</a></span><span class="footer-nav__item footer-nav__item--command"><button class="footer-command" type="button" data-command-open aria-label="控制面板">控制面板 <kbd>⌘K</kbd></button></span><span class="footer-nav__item footer-nav__item--preferences"><button class="footer-preferences" type="button" data-preferences-open aria-label="偏好设置"><svg class="footer-preferences__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"></path><path d="M19.4 13.2a7.7 7.7 0 0 0 .05-2.4l1.55-1.2-1.9-3.3-1.83.74a7.6 7.6 0 0 0-2.08-1.2L14.8 3.8h-3.8l-.4 2.04a7.6 7.6 0 0 0-2.08 1.2L6.7 6.3 4.8 9.6l1.55 1.2a7.7 7.7 0 0 0 0 2.4L4.8 14.4l1.9 3.3 1.82-.74a7.6 7.6 0 0 0 2.08 1.2l.4 2.04h3.8l.4-2.04a7.6 7.6 0 0 0 2.08-1.2l1.82.74 1.9-3.3-1.6-1.2Z"></path></svg><span>偏好设置</span></button></span></nav></div></footer><a href="#top" aria-label="返回顶部" title="返回顶部" class="top-link fab" id="top-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6"></path><path d="M12 5v14"></path></svg></a><dialog class="command-palette" data-command-palette data-locale="zh-Hans" aria-labelledby="command-palette-title" aria-describedby="command-palette-hint"><div class="command-palette__panel"><h2 class="sr-only" id="command-palette-title">控制面板</h2><label class="command-palette__search"><span class="command-palette__glyph" aria-hidden="true">⌕</span><input class="command-palette__input" data-command-input type="search" placeholder="搜索文章或跳转页面…" aria-label="搜索文章或跳转页面…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="command-palette-results" aria-expanded="true"><kbd class="command-palette__esc">Esc</kbd></label><div class="command-palette__results" id="command-palette-results" data-command-results role="listbox" aria-label="控制面板"></div><button class="command-palette__preferences" type="button" data-preferences-open><span class="command-palette__preferences-icon" aria-hidden="true">⚙</span><span>偏好设置</span><span class="command-palette__preferences-meta">动画效果</span></button><p class="command-palette__hint" id="command-palette-hint"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></p></div></dialog><dialog class="preferences-dialog" data-preferences data-preferences-dialog aria-labelledby="preferences-title" aria-describedby="preferences-hint"><div class="preferences-panel"><header class="preferences-head"><div><h2 class="preferences-title" id="preferences-title">偏好设置</h2><p class="preferences-subtitle">动画与字体</p></div><button class="preferences-close" type="button" data-preferences-close aria-label="关闭">×</button></header><fieldset class="preferences-fieldset"><legend class="sr-only">动画效果</legend><label class="preferences-option"><input type="radio" name="motion-preference" value="auto" data-motion-mode="auto"><span><strong>自动（跟随设备）</strong><small>自动模式会在系统要求减少动态效果或检测到低性能设备时关闭动画。</small></span></label><label class="preferences-option"><input type="radio" name="motion-preference" value="full" data-motion-mode="full"><span><strong>完整动画</strong><small>仍遵守系统的「减少动态效果」设置。</small></span></label><label class="preferences-option"><input type="radio" name="motion-preference" value="reduced" data-motion-mode="reduced"><strong>减少动画</strong></label></fieldset><p class="preferences-status" data-motion-status aria-live="polite"></p><fieldset class="preferences-fieldset"><legend class="sr-only">字体</legend><label class="preferences-option"><input type="radio" name="font-preference" value="source-serif" data-font-choice="source-serif"><span><strong>思源宋体</strong><small>默认字体，适合长文阅读。</small></span></label><label class="preferences-option"><input type="radio" name="font-preference" value="misans" data-font-choice="misans"><span><strong>MiSans</strong><small>更现代的无衬线字体。</small></span></label></fieldset><p class="preferences-status" data-font-status aria-live="polite"></p><p class="preferences-hint" id="preferences-hint">设置只保存在本机浏览器。</p></div></dialog><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BlCtmZCt.js"></script></body></html>
