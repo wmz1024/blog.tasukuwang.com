@@ -1,18 +1,1 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" role="img" aria-label="繁體中文">
-  <rect width="30" height="20" fill="#de2910"/>
-  <g transform="translate(15 10)" fill="#fff">
-    <ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55"/>
-    <ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(72)"/>
-    <ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(144)"/>
-    <ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(216)"/>
-    <ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(288)"/>
-    <circle cx="0" cy="0" r="1.15"/>
-  </g>
-  <g fill="#de2910" transform="translate(15 10)">
-    <path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z"/>
-    <path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="rotate(72)"/>
-    <path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="rotate(144)"/>
-    <path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="rotate(216)"/>
-    <path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="rotate(288)"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="繁體中文" role="img" viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><g fill="#fff" transform="translate(15 10)"><ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55"/><ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(72)"/><ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(144)"/><ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(216)"/><ellipse cx="0" cy="-4.1" rx="1.75" ry="3.55" transform="rotate(288)"/><circle cx="0" cy="0" r="1.15"/></g><g fill="#de2910"><path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="translate(15 10)"/><path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="translate(15 10) rotate(72)"/><path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="translate(15 10) rotate(144)"/><path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="translate(15 10) rotate(216)"/><path d="M0 -3.85l.2 .55h.58l-.47.34.18 .56L0 -2.75l-.49 .35.18-.56-.47-.34h.58z" transform="translate(15 10) rotate(288)"/></g></svg>
