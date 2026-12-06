@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="zh-TW" dir="auto" data-theme="auto" data-locale="zh-Hant"><head><meta charset="utf-8"><!-- Mark JS as available before the first paint. On mobile the navigation
+         list is hidden until its menu controller has enhanced the header, which
+         prevents the hamburger menu links from flashing inline on load. With
+         JS disabled the class is absent and the plain navigation still shows. --><script>document.documentElement.classList.add('js');</script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="generator" content="Astro + Hono"><meta name="hachilog-api-origin" content="https://api.tasukuwang.com"><meta name="hachilog-base-path" content="/"><meta name="hachilog-search-index" content="/search-index/zh-tw.json"><meta name="hachilog-available-locales" content="zh-Hans,zh-Hant"><meta name="hachilog-switch-locales" content="zh-Hans,zh-Hant,en"><script>
+      (() => {
+        // Static builds use directory URLs. If the visitor chose a language on
+        // this device, move to that language before first paint. Worker builds
+        // keep their existing cookie/header negotiation and are not redirected.
+        const apiOrigin = document.querySelector('meta[name="hachilog-api-origin"]')?.content?.trim();
+        if (!apiOrigin) return;
+        let stored = '';
+        try {
+          stored = localStorage.getItem('hachilog_locale') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        if (!stored) {
+          const match = document.cookie.match(/(?:^|; )hachilog_locale=([^;]*)/);
+          if (match) {
+            try { stored = decodeURIComponent(match[1]); } catch { stored = ''; }
+          }
+        }
+        if (!stored) return;
+        const normalize = (value) => {
+          const normalized = String(value || '').trim().toLowerCase();
+          if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+          if (/(tw|hk|mo|hant)/.test(normalized)) return 'zh-Hant';
+          return 'zh-Hans';
+        };
+        const target = normalize(stored);
+        const current = document.documentElement.dataset.locale || 'zh-Hans';
+        if (target === current) return;
+        const baseMeta = document.querySelector('meta[name="hachilog-base-path"]')?.content || '/';
+        const base = baseMeta === '/' ? '' : baseMeta.replace(/\/$/, '');
+        let pathname = window.location.pathname;
+        if (base && pathname.startsWith(base)) pathname = pathname.slice(base.length) || '/';
+        if (!pathname.startsWith('/')) pathname = '/' + pathname;
+        const home = pathname === '/' || pathname === '/zh-tw/' || pathname === '/en/';
+        const switchMeta = document.querySelector('meta[name="hachilog-switch-locales"]')?.content || '';
+        const switchLocales = switchMeta.split(',').map((item) => item.trim()).filter(Boolean);
+        const switchHome = home || document.querySelector('meta[name="hachilog-locale-switch-home"]')?.content === '1';
+        if (!switchHome && switchLocales.length > 0 && !switchLocales.includes(target)) return;
+        const prefix = target === 'zh-Hans' ? '' : target === 'zh-Hant' ? '/zh-tw' : '/en';
+        let next;
+        if (switchHome) {
+          next = target === 'zh-Hans' ? '/' : prefix + '/';
+        } else {
+          const match = pathname.match(/^\/(zh-cn|zh-tw|en)(\/.*)?$/);
+          const rest = match ? (match[2] || '/') : pathname;
+          next = prefix ? prefix + rest : rest;
+          if (!next.startsWith('/')) next = '/' + next;
+        }
+        if (base) next = base + next;
+        const suffix = window.location.search + window.location.hash;
+        if (next + suffix === window.location.pathname + suffix) return;
+        window.location.replace(next + suffix);
+      })();
+    </script><script>
+      if (navigator.vendor === 'Apple Computer, Inc.') {
+        document.documentElement.classList.add('is-webkit');
+      }
+    </script><script>
+      (() => {
+        const root = document.documentElement;
+        let stored = '';
+        try {
+          stored = localStorage.getItem('hachilog_motion') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        const mode = stored === 'full' || stored === 'reduced' ? stored : 'auto';
+        const nav = navigator;
+        const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
+        const lowPower = (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 4)
+          || (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 4)
+          || Boolean(connection && (connection.saveData || /(^|-)2g$/i.test(connection.effectiveType || '')));
+        const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduced = mode === 'reduced' || (mode === 'auto' && (lowPower || systemReduced));
+        let storedFont = '';
+        try {
+          storedFont = localStorage.getItem('hachilog_font') || '';
+        } catch {
+          /* storage can be unavailable in private browsing */
+        }
+        root.dataset.font = storedFont === 'misans' ? 'misans' : 'source-serif';
+        root.dataset.motion = mode;
+        root.dataset.lowPower = lowPower ? '1' : '0';
+        root.dataset.motionReduced = reduced ? '1' : '0';
+        root.classList.toggle('reduce-motion', reduced);
+      })();
+    </script><meta name="robots" content="index, follow"><title>在Nobelium的Navbar適配手機端 · Tasuku&#39;s Blog</title><meta name="description" content="在Nobelium的Navbar適配手機端 添加摺疊按鈕和鏈接摺疊組"><meta name="author" content="Tasuku Wang"><meta name="keywords" content="Blog,Tasuku Wang,Life,Technology"><link rel="canonical" href="https://blog.tasukuwang.com/zh-tw/posts/nobelium-mobile-navbar/"><link rel="alternate" hreflang="zh-CN" href="https://blog.tasukuwang.com/zh-cn/posts/nobelium-mobile-navbar/"><link rel="alternate" hreflang="zh-TW" href="https://blog.tasukuwang.com/zh-tw/posts/nobelium-mobile-navbar/"><link rel="alternate" hreflang="x-default" href="https://blog.tasukuwang.com/zh-cn/posts/nobelium-mobile-navbar/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Tasuku's Blog RSS"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="alternate" type="application/json" href="/api/search-index?locale=zh-Hant" title="Search index"><link rel="preload" href="/fonts/source-serif-0.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/source-serif.css"><link rel="stylesheet" href="/fonts/misans.css"><link rel="preload" href="/fonts/dancing-script-700.woff2" as="font" type="font/woff2" crossorigin><meta property="og:url" content="https://blog.tasukuwang.com/zh-tw/posts/nobelium-mobile-navbar/"><meta property="og:site_name" content="Tasuku's Blog"><meta property="og:title" content="在Nobelium的Navbar適配手機端 · Tasuku's Blog"><meta property="og:description" content="在Nobelium的Navbar適配手機端 添加摺疊按鈕和鏈接摺疊組"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:type" content="article"><meta property="og:image" content="https://media.tasukuwang.com/uploads/2026/11/54e72947-cf73-4c63-bae8-82059b49e1ee-31664198-dbee-4fc5-9006-d58d540e434f.jpg"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="963"><meta property="og:image:alt" content="image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="在Nobelium的Navbar適配手機端 · Tasuku's Blog"><meta name="twitter:description" content="在Nobelium的Navbar適配手機端 添加摺疊按鈕和鏈接摺疊組"><meta name="twitter:image" content="https://media.tasukuwang.com/uploads/2026/11/54e72947-cf73-4c63-bae8-82059b49e1ee-31664198-dbee-4fc5-9006-d58d540e434f.jpg"><meta name="twitter:image:alt" content="image.png"><meta property="article:published_time" content="2025-06-07T12:00:00.000Z"><meta property="article:modified_time" content="2026-11-26T14:17:21.937Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在Nobelium的Navbar適配手機端","description":"在Nobelium的Navbar適配手機端 添加摺疊按鈕和鏈接摺疊組","datePublished":"2025-06-07T12:00:00.000Z","dateModified":"2026-11-26T14:17:21.937Z","author":{"@type":"Person","name":"Tasuku Wang"},"image":"https://media.tasukuwang.com/uploads/2026/11/54e72947-cf73-4c63-bae8-82059b49e1ee-31664198-dbee-4fc5-9006-d58d540e434f.jpg","mainEntityOfPage":"/zh-tw/posts/nobelium-mobile-navbar/","keywords":"Tutorial, Log","inLanguage":"zh-TW"}</script><link rel="stylesheet" href="/_astro/PageTitle.1I8FjiA0.css"></head><body id="top"><div class="pjax-progress" aria-hidden="true"><span></span></div><header class="header"><nav class="nav" aria-label="主導覽"><div class="nav-bar"><div class="logo"><a href="/zh-tw/" title="Tasuku's Blog" aria-label="Tasuku's Blog"><span class="site-wordmark brand" aria-hidden="true"><span class="brand__char" style="--i:0">T</span><span class="brand__char" style="--i:1">a</span><span class="brand__char" style="--i:2">s</span><span class="brand__char" style="--i:3">u</span><span class="brand__char" style="--i:4">k</span><span class="brand__char" style="--i:5">u</span><span class="brand__char" style="--i:6">&#39;</span><span class="brand__char" style="--i:7">s</span><span class="brand__char brand__char--space" style="--i:8"></span><span class="brand__char" style="--i:9">B</span><span class="brand__char" style="--i:10">l</span><span class="brand__char" style="--i:11">o</span><span class="brand__char" style="--i:12">g</span><svg class="brand__flourish" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 7.5 C 34 3.2, 62 9.8, 96 6.4 S 158 1.6, 194 6.2 S 258 9.4, 298 4.6"></path></svg></span><span class="sr-only">Tasuku&#39;s Blog</span></a></div><button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="開啟主選單" data-menu-label-open="開啟主選單" data-menu-label-close="關閉主選單"><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span></button></div><ul id="menu"><li><a href="/zh-tw/posts/" data-nav="posts" aria-current="page">文章</a></li><li><a href="/zh-tw/tags/" data-nav="tags">標籤</a></li><li><a href="/zh-tw/friends/" data-nav="friends">朋友們</a></li><li><a href="/zh-tw/search/" data-nav="search">搜尋</a></li></ul></nav></header><main class="main" id="main" data-pjax-container tabindex="-1"><article class="post-single"><header class="post-header"><h1 class="page-title post-title" aria-label="在Nobelium的Navbar適配手機端"><span class="title-char" style="--char-index:0" aria-hidden="true">在</span><span class="title-char" style="--char-index:1" aria-hidden="true">N</span><span class="title-char" style="--char-index:2" aria-hidden="true">o</span><span class="title-char" style="--char-index:3" aria-hidden="true">b</span><span class="title-char" style="--char-index:4" aria-hidden="true">e</span><span class="title-char" style="--char-index:5" aria-hidden="true">l</span><span class="title-char" style="--char-index:6" aria-hidden="true">i</span><span class="title-char" style="--char-index:7" aria-hidden="true">u</span><span class="title-char" style="--char-index:8" aria-hidden="true">m</span><span class="title-char" style="--char-index:9" aria-hidden="true">的</span><span class="title-char" style="--char-index:10" aria-hidden="true">N</span><span class="title-char" style="--char-index:11" aria-hidden="true">a</span><span class="title-char" style="--char-index:12" aria-hidden="true">v</span><span class="title-char" style="--char-index:13" aria-hidden="true">b</span><span class="title-char" style="--char-index:14" aria-hidden="true">a</span><span class="title-char" style="--char-index:15" aria-hidden="true">r</span><span class="title-char" style="--char-index:16" aria-hidden="true">適</span><span class="title-char" style="--char-index:17" aria-hidden="true">配</span><span class="title-char" style="--char-index:18" aria-hidden="true">手</span><span class="title-char" style="--char-index:19" aria-hidden="true">機</span><span class="title-char" style="--char-index:20" aria-hidden="true">端</span></h1><p class="post-meta"><time datetime="2025-06-07T12:00:00.000Z">2025年6月7日</time></p></header><figure class="entry-cover"><span class="img-frame img-frame--fill" style="--lqip:url('data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAAwAPt1apkyopSOiMAgBEBuJaQAAXK+WvGlVczEzAAD+4zYBuwG8PXnxtt9ZBs1ruUUDGcem7oUpfTCZsJAXrSEIAA==')"><img loading="eager" fetchpriority="high" decoding="async" src="https://media.tasukuwang.com/uploads/2026/11/54e72947-cf73-4c63-bae8-82059b49e1ee-31664198-dbee-4fc5-9006-d58d540e434f.jpg" alt="image.png" width="1920" height="963"></span></figure><details class="post-toc" data-post-toc open><summary class="post-toc__summary"><span>本文目錄</span><span class="post-toc__count" aria-hidden="true">2</span></summary><nav class="post-toc__nav" aria-label="本文目錄"><ol class="post-toc__list" data-toc-list><li class="post-toc__item post-toc__item--h2"><a class="post-toc__link" href="#碎碎念" data-toc-link="碎碎念">碎碎念</a></li><li class="post-toc__item post-toc__item--h2"><a class="post-toc__link" href="#教程" data-toc-link="教程">教程</a></li></ol></nav></details><div class="post-content"><h2 id="碎碎念"><a class="header-anchor" href="#碎碎念" rel="noopener noreferrer">碎碎念</a></h2>
+<p>話說貌似過多的頁面在navbar的話 手機端貌似不會太好瀏覽 於是有了這次計劃</p>
+<p><span class="img-frame" style="--lqip:url('data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAAwAPt1apkyopSOiMAgBEBuJaQAAXK+WvGlVczEzAAD+4zYBuwG8PXnxtt9ZBs1ruUUDGcem7oUpfTCZsJAXrSEIAA==')"><img src="https://media.tasukuwang.com/uploads/2026/11/54e72947-cf73-4c63-bae8-82059b49e1ee-31664198-dbee-4fc5-9006-d58d540e434f.jpg" alt="" loading="lazy" decoding="async"  width="1920" height="963"></span></p>
+<p><span class="img-frame" style="--lqip:url('data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJaQAAW+qvu2H09KxJlGoAAP7jNgBM5ESQg66gUF9TcnvncPiD1f7DdsMmot8oEDAgAA==')"><img src="https://media.tasukuwang.com/uploads/2026/11/ff70f3c0-add4-4bca-bad7-12f36d9cbbd8-103ec51c-24ae-41a0-b38a-e32fe8ac6386.jpg" alt="" loading="lazy" decoding="async"  width="1920" height="963"></span></p>
+<p>比原來的看起來順眼了一些！</p>
+<h2 id="教程"><a class="header-anchor" href="#教程" rel="noopener noreferrer">教程</a></h2>
+<p>將原來的 <code>components/Header.js</code> 修改為</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">jsx</span><button class="code-copy" type="button" data-code-copy aria-label="复制代码">复制</button></div><pre class="hljs"><code class="hljs-code language-jsx"><span class="hljs-keyword">import</span> { forwardRef, useCallback, useEffect, useRef, useState } <span class="hljs-keyword">from</span> <span class="hljs-string">'react'</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">Link</span> <span class="hljs-keyword">from</span> <span class="hljs-string">'next/link'</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">Image</span> <span class="hljs-keyword">from</span> <span class="hljs-string">'next/image'</span>
+<span class="hljs-keyword">import</span> { useConfig } <span class="hljs-keyword">from</span> <span class="hljs-string">'@/lib/config'</span>
+<span class="hljs-keyword">import</span> { useLocale } <span class="hljs-keyword">from</span> <span class="hljs-string">'@/lib/locale'</span>
+<span class="hljs-keyword">import</span> useTheme <span class="hljs-keyword">from</span> <span class="hljs-string">'@/lib/theme'</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">NavBar</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">BLOG</span> = <span class="hljs-title function_">useConfig</span>()
+  <span class="hljs-keyword">const</span> locale = <span class="hljs-title function_">useLocale</span>()
+  <span class="hljs-keyword">const</span> links = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">0</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">INDEX</span>, <span class="hljs-attr">to</span>: <span class="hljs-variable constant_">BLOG</span>.<span class="hljs-property">path</span> || <span class="hljs-string">'/'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">ABOUT</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/about'</span>, <span class="hljs-attr">show</span>: <span class="hljs-variable constant_">BLOG</span>.<span class="hljs-property">showAbout</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">RSS</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/feed'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">external</span>: <span class="hljs-literal">true</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">SEARCH</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/search'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span> }
+  ]
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex-shrink-0"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex flex-row"</span>&gt;</span>
+        {links.map(
+          link =&gt;
+            link.show &amp;&amp; (
+              <span class="hljs-tag">&lt;<span class="hljs-name">li</span>
+                <span class="hljs-attr">key</span>=<span class="hljs-string">{link.id}</span>
+                <span class="hljs-attr">className</span>=<span class="hljs-string">"block ml-4 text-black dark:text-gray-50 nav"</span>
+              &gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">{link.to}</span> <span class="hljs-attr">target</span>=<span class="hljs-string">{link.external</span> ? '<span class="hljs-attr">_blank</span>' <span class="hljs-attr">:</span> <span class="hljs-attr">null</span>}&gt;</span>{link.name}<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            )
+        )}
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">Header</span> (<span class="hljs-params">{ navBarTitle, fullWidth }</span>) {
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">BLOG</span> = <span class="hljs-title function_">useConfig</span>()
+  <span class="hljs-keyword">const</span> { dark } = <span class="hljs-title function_">useTheme</span>()
+
+  <span class="hljs-comment">// Favicon</span>
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">resolveFavicon</span> = fallback =&gt; !fallback &amp;&amp; dark ? <span class="hljs-string">'/favicon.png'</span> : <span class="hljs-string">'/favicon.png'</span>
+  <span class="hljs-keyword">const</span> [favicon, _setFavicon] = <span class="hljs-title function_">useState</span>(<span class="hljs-title function_">resolveFavicon</span>())
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">setFavicon</span> = fallback =&gt; <span class="hljs-title function_">_setFavicon</span>(<span class="hljs-title function_">resolveFavicon</span>(fallback))
+
+  <span class="hljs-title function_">useEffect</span>(
+    <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setFavicon</span>(),
+    <span class="hljs-comment">// eslint-disable-next-line react-hooks/exhaustive-deps</span>
+    [dark]
+  )
+
+  <span class="hljs-keyword">const</span> useSticky = !<span class="hljs-variable constant_">BLOG</span>.<span class="hljs-property">autoCollapsedNavBar</span>
+  <span class="hljs-keyword">const</span> navRef = <span class="hljs-title function_">useRef</span>(<span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">HTMLDivElement</span>} */</span> <span class="hljs-literal">undefined</span>)
+  <span class="hljs-keyword">const</span> sentinelRef = <span class="hljs-title function_">useRef</span>(<span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">HTMLDivElement</span>} */</span> <span class="hljs-literal">undefined</span>)
+  <span class="hljs-keyword">const</span> handler = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function">(<span class="hljs-params">[entry]</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (useSticky &amp;&amp; navRef.<span class="hljs-property">current</span>) {
+      navRef.<span class="hljs-property">current</span>?.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">'sticky-nav-full'</span>, !entry.<span class="hljs-property">isIntersecting</span>)
+    } <span class="hljs-keyword">else</span> {
+      navRef.<span class="hljs-property">current</span>?.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">'remove-sticky'</span>)
+    }
+  }, [useSticky])
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">const</span> sentinelEl = sentinelRef.<span class="hljs-property">current</span>
+    <span class="hljs-keyword">const</span> observer = <span class="hljs-keyword">new</span> <span class="hljs-variable language_">window</span>.<span class="hljs-title class_">IntersectionObserver</span>(handler)
+    observer.<span class="hljs-title function_">observe</span>(sentinelEl)
+
+    <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> {
+      sentinelEl &amp;&amp; observer.<span class="hljs-title function_">unobserve</span>(sentinelEl)
+    }
+  }, [handler, sentinelRef])
+
+  <span class="hljs-keyword">const</span> titleRef = <span class="hljs-title function_">useRef</span>(<span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">HTMLParagraphElement</span>} */</span> <span class="hljs-literal">undefined</span>)
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleClickHeader</span> (<span class="hljs-params"><span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">MouseEvent</span>} */</span> ev</span>) {
+    <span class="hljs-keyword">if</span> (![navRef.<span class="hljs-property">current</span>, titleRef.<span class="hljs-property">current</span>].<span class="hljs-title function_">includes</span>(ev.<span class="hljs-property">target</span>)) <span class="hljs-keyword">return</span>
+
+    <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">scrollTo</span>({
+      <span class="hljs-attr">top</span>: <span class="hljs-number">0</span>,
+      <span class="hljs-attr">behavior</span>: <span class="hljs-string">'smooth'</span>
+    })
+  }
+
+  <span class="hljs-comment">// 新增：移動端菜單控制</span>
+  <span class="hljs-keyword">const</span> [isMobileMenuOpen, setMobileMenuOpen] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+  <span class="hljs-keyword">const</span> locale = <span class="hljs-title function_">useLocale</span>()
+  <span class="hljs-keyword">const</span> links = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">0</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">INDEX</span>, <span class="hljs-attr">to</span>: <span class="hljs-variable constant_">BLOG</span>.<span class="hljs-property">path</span> || <span class="hljs-string">'/'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">ABOUT</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/about'</span>, <span class="hljs-attr">show</span>: <span class="hljs-variable constant_">BLOG</span>.<span class="hljs-property">showAbout</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">RSS</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/feed'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">external</span>: <span class="hljs-literal">true</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: locale.<span class="hljs-property">NAV</span>.<span class="hljs-property">SEARCH</span>, <span class="hljs-attr">to</span>: <span class="hljs-string">'/search'</span>, <span class="hljs-attr">show</span>: <span class="hljs-literal">true</span> }
+  ]
+
+  <span class="hljs-comment">// 動態檢測 html 的 class 是否包含 dark</span>
+  <span class="hljs-keyword">const</span> [isDarkMode, setIsDarkMode] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">false</span>)
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">const</span> <span class="hljs-title function_">checkDark</span> = (<span class="hljs-params"></span>) =&gt; {
+      <span class="hljs-title function_">setIsDarkMode</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">'dark'</span>))
+    }
+    <span class="hljs-title function_">checkDark</span>()
+    <span class="hljs-keyword">const</span> observer = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MutationObserver</span>(checkDark)
+    observer.<span class="hljs-title function_">observe</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>, { <span class="hljs-attr">attributes</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">attributeFilter</span>: [<span class="hljs-string">'class'</span>] })
+    <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> observer.<span class="hljs-title function_">disconnect</span>()
+  }, [])
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"observer-element h-4 md:h-12"</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">{sentinelRef}</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span>
+        <span class="hljs-attr">className</span>=<span class="hljs-string">{</span>`<span class="hljs-attr">sticky-nav</span> <span class="hljs-attr">group</span> <span class="hljs-attr">m-auto</span> <span class="hljs-attr">w-full</span> <span class="hljs-attr">h-6</span> <span class="hljs-attr">flex</span> <span class="hljs-attr">flex-row</span> <span class="hljs-attr">justify-between</span> <span class="hljs-attr">items-center</span> <span class="hljs-attr">mb-2</span> <span class="hljs-attr">md:mb-12</span> <span class="hljs-attr">py-8</span> <span class="hljs-attr">bg-opacity-60</span> ${
+          !<span class="hljs-attr">fullWidth</span> ? '<span class="hljs-attr">max-w-3xl</span> <span class="hljs-attr">px-4</span>' <span class="hljs-attr">:</span> '<span class="hljs-attr">px-4</span> <span class="hljs-attr">md:px-24</span>'
+        }`}
+        <span class="hljs-attr">id</span>=<span class="hljs-string">"sticky-nav"</span>
+        <span class="hljs-attr">ref</span>=<span class="hljs-string">{navRef}</span>
+        <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleClickHeader}</span>
+      &gt;</span>
+        {/* 移動端左側logo+右側漢堡按鈕，桌面端不顯示 */}
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center w-full justify-between md:hidden"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">{BLOG.title}</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Image</span>
+              <span class="hljs-attr">src</span>=<span class="hljs-string">{favicon}</span>
+              <span class="hljs-attr">width</span>=<span class="hljs-string">{24}</span>
+              <span class="hljs-attr">height</span>=<span class="hljs-string">{24}</span>
+              <span class="hljs-attr">alt</span>=<span class="hljs-string">{BLOG.title}</span>
+              <span class="hljs-attr">onError</span>=<span class="hljs-string">{()</span> =&gt;</span> setFavicon(true)}
+            /&gt;
+          <span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center ml-2"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">HeaderName</span>
+              <span class="hljs-attr">ref</span>=<span class="hljs-string">{titleRef}</span>
+              <span class="hljs-attr">siteTitle</span>=<span class="hljs-string">{BLOG.title}</span>
+              <span class="hljs-attr">siteDescription</span>=<span class="hljs-string">{BLOG.description}</span>
+              <span class="hljs-attr">postTitle</span>=<span class="hljs-string">{navBarTitle}</span>
+              <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleClickHeader}</span>
+            /&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center justify-center w-10 h-10 z-30 relative ml-auto"</span>
+            <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Open Menu"</span>
+            <span class="hljs-attr">onClick</span>=<span class="hljs-string">{e</span> =&gt;</span> {
+              e.stopPropagation()
+              setMobileMenuOpen(true)
+            }}
+          &gt;
+            <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"28"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"28"</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">"none"</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">"0 0 24 24"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">stroke</span>=<span class="hljs-string">{isDarkMode</span> ? '#<span class="hljs-attr">fff</span>' <span class="hljs-attr">:</span> '#<span class="hljs-attr">000</span>'} <span class="hljs-attr">strokeWidth</span>=<span class="hljs-string">"2"</span> <span class="hljs-attr">strokeLinecap</span>=<span class="hljs-string">"round"</span> <span class="hljs-attr">d</span>=<span class="hljs-string">"M4 7h16M4 12h16M4 17h16"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        {/* 桌面端logo+標題+導航 */}
+        <span class="hljs-tag">&lt;<span class="hljs-name">svg</span>
+          <span class="hljs-attr">viewBox</span>=<span class="hljs-string">"0 0 24 24"</span>
+          <span class="hljs-attr">className</span>=<span class="hljs-string">"caret w-6 h-6 absolute inset-x-0 bottom-0 mx-auto pointer-events-none opacity-30 group-hover:opacity-100 transition duration-100 md:block hidden"</span>
+        &gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">path</span>
+            <span class="hljs-attr">d</span>=<span class="hljs-string">"M12 10.828l-4.95 4.95-1.414-1.414L12 8l6.364 6.364-1.414 1.414z"</span>
+            <span class="hljs-attr">className</span>=<span class="hljs-string">"fill-black dark:fill-white"</span>
+          /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"hidden md:flex items-center"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">{BLOG.title}</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Image</span>
+              <span class="hljs-attr">src</span>=<span class="hljs-string">{favicon}</span>
+              <span class="hljs-attr">width</span>=<span class="hljs-string">{24}</span>
+              <span class="hljs-attr">height</span>=<span class="hljs-string">{24}</span>
+              <span class="hljs-attr">alt</span>=<span class="hljs-string">{BLOG.title}</span>
+              <span class="hljs-attr">onError</span>=<span class="hljs-string">{()</span> =&gt;</span> setFavicon(true)}
+            /&gt;
+          <span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">HeaderName</span>
+            <span class="hljs-attr">ref</span>=<span class="hljs-string">{titleRef}</span>
+            <span class="hljs-attr">siteTitle</span>=<span class="hljs-string">{BLOG.title}</span>
+            <span class="hljs-attr">siteDescription</span>=<span class="hljs-string">{BLOG.description}</span>
+            <span class="hljs-attr">postTitle</span>=<span class="hljs-string">{navBarTitle}</span>
+            <span class="hljs-attr">onClick</span>=<span class="hljs-string">{handleClickHeader}</span>
+          /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        {/* 桌面端導航 */}
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"hidden md:block"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">NavBar</span> /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      {/* 移動端全屏菜單 */}
+      {isMobileMenuOpen &amp;&amp; (
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"fixed inset-0 z-40 flex flex-col bg-day dark:bg-night bg-opacity-95 transition-all duration-300"</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">minHeight:</span> '<span class="hljs-attr">100dvh</span>',<span class="hljs-attr">paddingTop:</span>'<span class="hljs-attr">1rem</span>' }}&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"sticky-nav group m-auto w-full h-6 flex flex-row justify-between items-center mb-2 md:mb-12 py-8 bg-opacity-60 max-w-3xl px-4"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">{BLOG.title}</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setMobileMenuOpen(false)}&gt;
+              <span class="hljs-tag">&lt;<span class="hljs-name">Image</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"/favicon.png"</span> <span class="hljs-attr">width</span>=<span class="hljs-string">{24}</span> <span class="hljs-attr">height</span>=<span class="hljs-string">{24}</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"logo"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">button</span>
+              <span class="hljs-attr">className</span>=<span class="hljs-string">"flex items-center justify-center w-10 h-10"</span>
+              <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close Menu"</span>
+              <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setMobileMenuOpen(false)}
+            &gt;
+              <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"28"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"28"</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">"none"</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">"0 0 24 24"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">stroke</span>=<span class="hljs-string">{isDarkMode</span> ? '#<span class="hljs-attr">fff</span>' <span class="hljs-attr">:</span> '#<span class="hljs-attr">000</span>'} <span class="hljs-attr">strokeWidth</span>=<span class="hljs-string">"2"</span> <span class="hljs-attr">strokeLinecap</span>=<span class="hljs-string">"round"</span> <span class="hljs-attr">d</span>=<span class="hljs-string">"M6 6l12 12M6 18L18 6"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"flex-1 flex flex-col items-center justify-center space-y-8"</span>&gt;</span>
+            {links.filter(link =&gt; link.show).map(link =&gt; (
+              <span class="hljs-tag">&lt;<span class="hljs-name">Link</span>
+                <span class="hljs-attr">key</span>=<span class="hljs-string">{link.id}</span>
+                <span class="hljs-attr">href</span>=<span class="hljs-string">{link.to}</span>
+                <span class="hljs-attr">target</span>=<span class="hljs-string">{link.external</span> ? '<span class="hljs-attr">_blank</span>' <span class="hljs-attr">:</span> <span class="hljs-attr">undefined</span>}
+                <span class="hljs-attr">className</span>=<span class="hljs-string">"text-2xl font-semibold text-black dark:text-gray-50 hover:text-blue-500 dark:hover:text-blue-400 transition"</span>
+                <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setMobileMenuOpen(false)}
+              &gt;
+                {link.name}
+              <span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span>
+            ))}
+          <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      )}
+    <span class="hljs-tag">&lt;/&gt;</span></span>
+  )
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">HeaderName</span> = <span class="hljs-title function_">forwardRef</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">HeaderName</span> (<span class="hljs-params">{ siteTitle, siteDescription, postTitle, onClick }, ref</span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>
+      <span class="hljs-attr">ref</span>=<span class="hljs-string">{ref}</span>
+      <span class="hljs-attr">className</span>=<span class="hljs-string">"header-name ml-2 font-medium text-gray-600 dark:text-gray-300 capture-pointer-events grid-rows-1 grid-cols-1 items-center"</span>
+      <span class="hljs-attr">onClick</span>=<span class="hljs-string">{onClick}</span>
+    &gt;</span>
+      {postTitle &amp;&amp; <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"post-title row-start-1 col-start-1"</span>&gt;</span>{postTitle}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>}
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"row-start-1 col-start-1"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"site-title"</span>&gt;</span>{siteTitle}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">className</span>=<span class="hljs-string">"site-description font-normal"</span>&gt;</span>, {siteDescription}<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+  )
+})
+
+</code></pre></div><p>⚠️ 我之前修改過默認favicon的地址 請你注意（未引用默認config的配置哦！）</p>
+</div><nav class="post-tags" aria-label="標籤"><a href="/zh-tw/tags/tutorial/">#Tutorial</a><a href="/zh-tw/tags/log/">#Log</a></nav><div class="post-share" data-post-share data-locale="zh-Hant" data-share-title="在Nobelium的Navbar適配手機端" data-share-url="/zh-tw/posts/nobelium-mobile-navbar/" data-share-excerpt="在Nobelium的Navbar適配手機端 添加摺疊按鈕和鏈接摺疊組"><span class="post-share__label">分享這篇文章</span><div class="post-share__actions"><button class="post-share__button" type="button" data-share-copy>複製連結</button><button class="post-share__button" type="button" data-share-native hidden>系統分享</button><a class="post-share__button" href="https://twitter.com/intent/tweet?url=%2Fzh-tw%2Fposts%2Fnobelium-mobile-navbar%2F&amp;text=%E5%9C%A8Nobelium%E7%9A%84Navbar%E9%81%A9%E9%85%8D%E6%89%8B%E6%A9%9F%E7%AB%AF" target="_blank" rel="noopener noreferrer">X</a><a class="post-share__button" href="https://service.weibo.com/share/share.php?url=%2Fzh-tw%2Fposts%2Fnobelium-mobile-navbar%2F&amp;title=%E5%9C%A8Nobelium%E7%9A%84Navbar%E9%81%A9%E9%85%8D%E6%89%8B%E6%A9%9F%E7%AB%AF" target="_blank" rel="noopener noreferrer">微博</a><a class="post-share__button" href="https://t.me/share/url?url=%2Fzh-tw%2Fposts%2Fnobelium-mobile-navbar%2F&amp;text=%E5%9C%A8Nobelium%E7%9A%84Navbar%E9%81%A9%E9%85%8D%E6%89%8B%E6%A9%9F%E7%AB%AF" target="_blank" rel="noopener noreferrer">Telegram</a></div><span class="post-share__status" data-share-status role="status" aria-live="polite"></span></div><aside class="post-copyright" aria-label="版權資訊"><p>© Tasuku Wang · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p></aside><section class="comments" id="comments" data-comments data-post-slug="nobelium-mobile-navbar" data-locale="zh-Hant" data-enabled="true"><h2 class="comments__title"><span>評論<sup data-comment-count hidden></sup></span></h2><div data-comments-body><p class="comments__empty" data-comments-loading>正在載入評論…</p><ol class="comment-list" data-comment-list hidden></ol><p class="comments__empty" data-comments-empty hidden>還沒有評論。</p></div><form class="comment-form" data-comment-form novalidate><div class="comment-form__grid"><label>暱稱<input name="author" type="text" required maxlength="40" autocomplete="nickname" placeholder="怎麼稱呼你？"></label><label>電子郵件（選填）<input name="email" type="email" maxlength="200" autocomplete="email" placeholder="用於 Gravatar 頭像，不會公開"></label></div><label class="sr-only" for="comment-content">評論內容</label><textarea id="comment-content" name="content" required maxlength="2000" minlength="2" placeholder="寫點什麼……" data-comment-content></textarea><input class="honeypot" type="text" name="url" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="parentId" value="" data-comment-parent><input type="hidden" name="postSlug" value="nobelium-mobile-navbar"><cap-widget class="cap-widget" data-cap-api-endpoint="https://api.tasukuwang.com/api/cap/" data-cap-hidden-field-name="cap-token" data-cap-lang="zh-tw" aria-label="請先完成人機驗證"></cap-widget><script type="module" src="/_astro/CapWidget.astro_astro_type_script_index_0_lang.Ce2UC5vR.js"></script><div class="comment-form__footer"><p class="comment-form__hint">電子郵件不會公開； 評論會先經過審核。提交後會記住你的暱稱和電子郵件，詳見<a href="/zh-tw/privacy/">隱私協議</a>.</p><button class="button button--solid" type="submit" data-comment-submit>發表評論</button></div><p class="comment-form__status" data-comment-status role="status" aria-live="polite"></p></form><dialog class="comment-delete-dialog" data-comment-delete-dialog aria-labelledby="comment-delete-title"><form class="comment-delete-dialog__form" data-comment-delete-form novalidate><h2 class="comment-delete-dialog__title" id="comment-delete-title">刪除這則評論？</h2><p class="comment-delete-dialog__lead">刪除後無法復原。請先完成人機驗證。</p><p class="comment-delete-dialog__preview" data-comment-delete-preview></p><cap-widget class="cap-widget" data-cap-api-endpoint="https://api.tasukuwang.com/api/cap/" data-cap-hidden-field-name="cap-token" data-cap-lang="zh-tw" aria-label="請先完成人機驗證"></cap-widget><p class="comment-delete-dialog__status" data-comment-delete-status role="status" aria-live="polite"></p><div class="comment-delete-dialog__actions"><button class="button" type="button" data-comment-delete-cancel>取消</button><button class="button button--solid" type="submit" data-comment-delete-submit>確認刪除</button></div></form></dialog></section></article></main><footer class="footer"><div class="footer-note"><p><a href="https://icp.gov.moe/?keyword=20268888" target="_blank" rel="noopener noreferrer">萌备 20268888</a></p>
+</div><div class="footer-row"><p>© 2026 Tasuku Wang</p><div class="footer-locales" role="group" aria-label="切換語言"><a class="footer-locale" href="/zh-cn/posts/nobelium-mobile-navbar/" data-locale-switch="zh-Hans" data-no-pjax data-no-localize title="简体中文" lang="zh-CN"><img class="footer-locale__flag" src="/flags/zh-cn.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">简体中文</span></a><a class="footer-locale" href="/zh-tw/posts/nobelium-mobile-navbar/" data-locale-switch="zh-Hant" data-no-pjax data-no-localize aria-current="true" title="繁體中文" lang="zh-TW"><img class="footer-locale__flag" src="/flags/zh-hk.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">繁體中文</span></a><a class="footer-locale" href="/en/posts/nobelium-mobile-navbar/" data-locale-switch="en" data-no-pjax data-no-localize title="English" lang="en"><img class="footer-locale__flag" src="/flags/en.svg" alt="" width="18" height="12" loading="lazy" decoding="async"><span class="sr-only">English</span></a></div><nav class="footer-nav" aria-label="關於"><span class="footer-nav__item"><a href="/rss.xml" data-no-localize>RSS</a></span><span class="footer-nav__item"><a href="/zh-tw/privacy/">隱私協議</a></span><span class="footer-nav__item footer-nav__item--command"><button class="footer-command" type="button" data-command-open aria-label="控制面板">控制面板 <kbd>⌘K</kbd></button></span><span class="footer-nav__item footer-nav__item--preferences"><button class="footer-preferences" type="button" data-preferences-open aria-label="偏好設定"><svg class="footer-preferences__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"></path><path d="M19.4 13.2a7.7 7.7 0 0 0 .05-2.4l1.55-1.2-1.9-3.3-1.83.74a7.6 7.6 0 0 0-2.08-1.2L14.8 3.8h-3.8l-.4 2.04a7.6 7.6 0 0 0-2.08 1.2L6.7 6.3 4.8 9.6l1.55 1.2a7.7 7.7 0 0 0 0 2.4L4.8 14.4l1.9 3.3 1.82-.74a7.6 7.6 0 0 0 2.08 1.2l.4 2.04h3.8l.4-2.04a7.6 7.6 0 0 0 2.08-1.2l1.82.74 1.9-3.3-1.6-1.2Z"></path></svg><span>偏好設定</span></button></span></nav></div></footer><a href="#top" aria-label="回到頂部" title="回到頂部" class="top-link fab" id="top-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6"></path><path d="M12 5v14"></path></svg></a><dialog class="command-palette" data-command-palette data-locale="zh-Hant" aria-labelledby="command-palette-title" aria-describedby="command-palette-hint"><div class="command-palette__panel"><h2 class="sr-only" id="command-palette-title">控制面板</h2><label class="command-palette__search"><span class="command-palette__glyph" aria-hidden="true">⌕</span><input class="command-palette__input" data-command-input type="search" placeholder="搜尋文章或跳轉頁面…" aria-label="搜尋文章或跳轉頁面…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="command-palette-results" aria-expanded="true"><kbd class="command-palette__esc">Esc</kbd></label><div class="command-palette__results" id="command-palette-results" data-command-results role="listbox" aria-label="控制面板"></div><button class="command-palette__preferences" type="button" data-preferences-open><span class="command-palette__preferences-icon" aria-hidden="true">⚙</span><span>偏好設定</span><span class="command-palette__preferences-meta">動畫效果</span></button><p class="command-palette__hint" id="command-palette-hint"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 開啟</span><span><kbd>Esc</kbd> 關閉</span></p></div></dialog><dialog class="preferences-dialog" data-preferences data-preferences-dialog aria-labelledby="preferences-title" aria-describedby="preferences-hint"><div class="preferences-panel"><header class="preferences-head"><div><h2 class="preferences-title" id="preferences-title">偏好設定</h2><p class="preferences-subtitle">動畫與字型</p></div><button class="preferences-close" type="button" data-preferences-close aria-label="關閉">×</button></header><fieldset class="preferences-fieldset"><legend class="sr-only">動畫效果</legend><label class="preferences-option"><input type="radio" name="motion-preference" value="auto" data-motion-mode="auto"><span><strong>自動（跟隨裝置）</strong><small>自動模式會在系統要求減少動態效果或偵測到低效能裝置時關閉動畫。</small></span></label><label class="preferences-option"><input type="radio" name="motion-preference" value="full" data-motion-mode="full"><span><strong>完整動畫</strong><small>仍遵循系統的「減少動態效果」設定。</small></span></label><label class="preferences-option"><input type="radio" name="motion-preference" value="reduced" data-motion-mode="reduced"><strong>減少動畫</strong></label></fieldset><p class="preferences-status" data-motion-status aria-live="polite"></p><fieldset class="preferences-fieldset"><legend class="sr-only">字型</legend><label class="preferences-option"><input type="radio" name="font-preference" value="source-serif" data-font-choice="source-serif"><span><strong>思源宋體</strong><small>預設字體，適合長文閱讀。</small></span></label><label class="preferences-option"><input type="radio" name="font-preference" value="misans" data-font-choice="misans"><span><strong>MiSans</strong><small>更現代的無襯線字體。</small></span></label></fieldset><p class="preferences-status" data-font-status aria-live="polite"></p><p class="preferences-hint" id="preferences-hint">設定只儲存在本機瀏覽器。</p></div></dialog><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.UTfaFtTk.js"></script></body></html>
