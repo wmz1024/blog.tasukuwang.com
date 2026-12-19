@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /wpanel/
+Disallow: /api/
+Disallow: /media/
+
+Sitemap: https://blog.tasukuwang.com/sitemap.xml
