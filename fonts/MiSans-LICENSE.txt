@@ -1,0 +1,28 @@
+MiSans 字体许可与署名 / MiSans Font License and Attribution
+
+This site uses the MiSans font (MiSans Global), Copyright (c) Xiaomi Technology
+Co., Ltd. MiSans is free for personal and commercial use, including embedded
+web fonts, subject to the MiSans font license.
+
+本项目在网页中嵌入了 MiSans 字体（MiSans Global），版权归小米科技有限责任公司
+所有。MiSans 允许免费商用和网页嵌入使用，但使用时须遵守小米的 MiSans 字体
+知识产权许可协议，并在软件中注明使用了 MiSans 字体（本页及页脚链接即署名）。
+
+MiSans 许可协议要点（完整协议以小米官方发布为准）：
+
+1. 您应在软件中特别注明使用了 MiSans 字体。
+2. 您不得对 MiSans 字体或其任何单独组件进行改编或二次开发。
+3. 您不得单独将 MiSans 字体或其组件对外租赁、再许可、给予、出借或进一步
+   分发字体软件或其任何副本以及重新分发或售卖。此限制不适用于您使用
+   MiSans 字体创作的任何其他作品。
+4. 网页嵌入属于软件中使用字体的场景；本项目的字体文件已按站点实际字符集
+   做体积裁剪，未改变字符外观。
+
+官方字体页面 / Official font page:
+https://hyperos.mi.com/font/
+
+字体来源 / Font source:
+https://github.com/dsrkafuu/misans
+
+如需替换字体，请同时替换 public/fonts/misans-*.woff2、public/fonts/misans.css
+并重新运行 node scripts/build-fonts.mjs。
